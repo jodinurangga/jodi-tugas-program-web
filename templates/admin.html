@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Multiverse</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="container">
+        <header class="header">
+            <h1 class="neon-text">👨‍💼 Admin Panel</h1>
+            <p class="subtitle">Kelola pesanan dari berbagai dimensi</p>
+        </header>
+
+        <nav class="navbar">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/add-book" class="nav-link">Tambah Buku</a>
+            <a href="/admin" class="nav-link">Admin Panel</a>
+        </nav>
+
+        <main class="main-content">
+            <div class="orders-table-container">
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Nama Pemesan</th>
+                            <th>Judul Buku</th>
+                            <th>Jumlah</th>
+                            <th>Alamat</th>
+                            <th>Telepon</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr>
+                            <td>{{ order.name }}</td>
+                            <td>{{ order.book_title }}</td>
+                            <td>{{ order.quantity }}</td>
+                            <td>{{ order.address }}</td>
+                            <td>{{ order.phone }}</td>
+                            <td>
+                                <span class="status-{{ order.status|lower }}">{{ order.status }}</span>
+                            </td>
+                            <td class="actions">
+                                {% if order.status != 'Completed' %}
+                                <a href="{{ url_for('update_status', order_id=order._id) }}" class="complete-btn">Tandai Selesai</a>
+                                {% endif %}
+                                <a href="{{ url_for('delete_order', order_id=order._id) }}" class="delete-btn" onclick="return confirmDelete()">Hapus</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiverse Bookstore</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="container">
+        <header class="header">
+            <h1 class="neon-text">🌌 BISNIS DIGITAL</h1>
+            <p class="subtitle">KAMI JUAL BUKU WOI</p>
+        </header>
+
+        <nav class="navbar">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/add-book" class="nav-link">Tambah Buku</a>
+            <a href="/admin" class="nav-link">Admin Panel</a>
+        </nav>
+
+        <main class="main-content">
+            <div class="books-table-container">
+                <table class="books-table">
+                    <thead>
+                        <tr>
+                            <th>Judul Buku</th>
+                            <th>Penulis</th>
+                            <th>Harga</th>
+                            <th>Stok</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for book in books %}
+                        <tr>
+                            <td>{{ book.title }}</td>
+                            <td>{{ book.author }}</td>
+                            <td>Rp {{ "{:,}".format(book.price) }}</td>
+                            <td>{{ book.stock }}</td>
+                            <td>
+                                {% if book.stock > 0 %}
+                                <a href="{{ url_for('order', book_title=book.title) }}" class="order-btn">Pesan</a>
+                                {% else %}
+                                <span class="out-of-stock">Habis</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

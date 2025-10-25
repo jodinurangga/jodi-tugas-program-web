@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Buku - Multiverse</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="container">
+        <header class="header">
+            <h1 class="neon-text">🚀 Pesan Buku</h1>
+            <p class="subtitle">Lengkapi form pemesanan untuk mendapatkan buku dari dimensi lain</p>
+        </header>
+
+        <nav class="navbar">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/add-book" class="nav-link">Tambah Buku</a>
+            <a href="/admin" class="nav-link">Admin Panel</a>
+        </nav>
+
+        <main class="main-content">
+            <div class="form-container">
+                <form class="order-form" onsubmit="return validateForm()" action="/submit_order" method="POST">
+                    <div class="form-group">
+                        <label for="name">Nama Pemesan</label>
+                        <input type="text" id="name" name="name" required class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="book_title">Judul Buku</label>
+                        <input type="text" id="book_title" name="book_title" value="{{ book.title }}" readonly class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">Jumlah Buku</label>
+                        <input type="number" id="quantity" name="quantity" min="1" max="{{ book.stock }}" required class="form-input">
+                        <small>Stok tersedia: {{ book.stock }}</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Alamat Pengiriman</label>
+                        <textarea id="address" name="address" required class="form-input"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Nomor Telepon</label>
+                        <input type="tel" id="phone" name="phone" required class="form-input">
+                    </div>
+
+                    <button type="submit" class="submit-btn">Kirim Pesanan</button>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
