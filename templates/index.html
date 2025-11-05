@@ -16,8 +16,6 @@
         </header>
 
         <nav class="navbar">
-            <a href="/" class="nav-link">Home</a>
-            <a href="/add-book" class="nav-link">Tambah Buku</a>
             <a href="/admin" class="nav-link">Admin Panel</a>
         </nav>
 
@@ -52,8 +50,61 @@
                     </tbody>
                 </table>
             </div>
+
+            <div class="owner-photo-section">
+                <h2 class="neon-text-section">Pemilik Toko</h2>
+                <div class="owner-photo-container">
+                    <div class="owner-photo-grid">
+                        <div class="owner-photo-item">
+                            <img src="https://via.placeholder.com/250x300?text=Pemilik+1" alt="Foto Pemilik 1" class="owner-photo">
+                            <p class="owner-name">Pemilik 1</p>
+                        </div>
+                        <div class="owner-photo-item">
+                            <img src="https://via.placeholder.com/250x300?text=Pemilik+2" alt="Foto Pemilik 2" class="owner-photo">
+                            <p class="owner-name">Pemilik 2</p>
+                        </div>
+                        <div class="owner-photo-item">
+                            <img src="https://via.placeholder.com/250x300?text=Pemilik+3" alt="Foto Pemilik 3" class="owner-photo">
+                            <p class="owner-name">Pemilik 3</p>
+                        </div>
+                        <div class="owner-photo-item">
+                            <img src="https://via.placeholder.com/250x300?text=Pemilik+4" alt="Foto Pemilik 4" class="owner-photo">
+                            <p class="owner-name">Pemilik 4</p>
+                        </div>
+                        <div class="owner-photo-item">
+                            <img src="https://via.placeholder.com/250x300?text=Pemilik+5" alt="Foto Pemilik 5" class="owner-photo">
+                            <p class="owner-name">Pemilik 5</p>
+                        </div>
+                        <div class="owner-photo-item">
+                            <img src="https://via.placeholder.com/250x300?text=Pemilik+6" alt="Foto Pemilik 6" class="owner-photo">
+                            <p class="owner-name">Pemilik 6</p>
+                        </div>
+                    </div>
+                    <p class="owner-description">Ini adalah foto enam pemilik toko Multiverse Bookstore, yang selalu siap membantu Anda menemukan buku dari berbagai dimensi.</p>
+                </div>
+            </div>
         </main>
     </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 class="footer-title">Multiverse Bookstore</h3>
+                <p>Jual buku dari berbagai dimensi dengan harga terjangkau.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3 class="footer-title">Kontak</h3>
+                <p>Email: info@multiversebookstore.com</p>
+                <p>Telepon: +62 123 456 789</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Multiverse Bookstore. All rights reserved.</p>
+            <a href="#top" class="back-to-top">Kembali ke Atas</a>
+        </div>
+    </footer>
+
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
