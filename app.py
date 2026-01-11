@@ -47,9 +47,20 @@ class User(UserMixin):
 
 @login_manager.user_loader
 def load_user(user_id):
-    user_data = users_collection.find_one({'_id': ObjectId(user_id)})
-    if user_data:
-        return User(user_data)
+    # Special case for admin user
+    if user_id == 'admin':
+        return User({
+            '_id': 'admin',
+            'username': 'admin',
+            'is_admin': True
+        })
+
+    try:
+        user_data = users_collection.find_one({'_id': ObjectId(user_id)})
+        if user_data:
+            return User(user_data)
+    except:
+        pass
     return None
 
 # Data sample buku
@@ -231,7 +242,7 @@ def login():
 
         try:
             # Check for admin login
-            if username == os.getenv('ADMIN_USERNAME') and password == os.getenv('ADMIN_PASSWORD'):
+            if username == 'admin' and password == 'admin123':
                 user_data = {
                     '_id': 'admin',
                     'username': 'admin',
