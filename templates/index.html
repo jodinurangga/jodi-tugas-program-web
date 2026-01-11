@@ -16,7 +16,17 @@
         </header>
 
         <nav class="navbar">
-            <a href="/admin" class="nav-link">Admin Panel</a>
+            <a href="/" class="nav-link">Home</a>
+            <a href="/about" class="nav-link">Tentang Kami</a>
+            {% if current_user.is_authenticated %}
+                {% if current_user.is_admin %}
+                    <a href="/admin" class="nav-link">Admin Panel</a>
+                {% endif %}
+                <a href="/logout" class="nav-link">Logout</a>
+            {% else %}
+                <a href="/login" class="nav-link">Login</a>
+                <a href="/register" class="nav-link">Daftar</a>
+            {% endif %}
         </nav>
 
         <main class="main-content">
