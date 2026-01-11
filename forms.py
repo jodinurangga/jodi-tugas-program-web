@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, PasswordField, IntegerField, TextAreaField, SubmitField
+from wtforms import StringField, PasswordField, IntegerField, TextAreaField, SubmitField, HiddenField
 from wtforms.validators import DataRequired, Length, EqualTo, NumberRange, Email, ValidationError
 from pymongo import MongoClient
 import os
@@ -61,6 +61,7 @@ class OrderForm(FlaskForm):
         DataRequired(),
         Length(min=2, max=100, message='Nama 2-100 karakter')
     ])
+    book_title = HiddenField(validators=[DataRequired()])
     quantity = IntegerField('Jumlah', validators=[
         DataRequired(),
         NumberRange(min=1, message='Minimal pesan 1 buku')
@@ -73,4 +74,4 @@ class OrderForm(FlaskForm):
         DataRequired(),
         Length(min=10, max=15, message='Nomor telepon 10-15 digit')
     ])
-    submit = SubmitField('Pesan Sekarang')
+    submit = SubmitField('Kirim Pesanan')

@@ -112,32 +112,49 @@ def order(book_title):
     book = books_collection.find_one({'title': book_title})
     if not book:
         return redirect(url_for('index'))
-    return render_template('order.html', book=book)
+    form = OrderForm()
+    form.book_title.data = book.title
+    return render_template('order.html', book=book, form=form)
 
 @app.route('/submit_order', methods=['POST'])
 @login_required
 def submit_order():
-    order_data = {
-        'name': request.form['name'],
-        'book_title': request.form['book_title'],
-        'quantity': int(request.form['quantity']),
-        'address': request.form['address'],
-        'phone': request.form['phone'],
-        'status': 'Pending',
-        'order_date': datetime.now()
-    }
-    
-    # Update stok buku
-    book = books_collection.find_one({'title': order_data['book_title']})
-    if book and book['stock'] >= order_data['quantity']:
-        books_collection.update_one(
-            {'title': order_data['book_title']},
-            {'$inc': {'stock': -order_data['quantity']}}
-        )
-        orders_collection.insert_one(order_data)
-        return render_template('order_success.html')
+    form = OrderForm()
+    if form.validate_on_submit():
+        try:
+            order_data = {
+                'name': form.name.data,
+                'username': current_user.username,
+                'user_id': current_user.id,
+                'book_title': form.book_title.data,
+                'quantity': form.quantity.data,
+                'address': form.address.data,
+                'phone': form.phone.data,
+                'status': 'Pending',
+                'order_date': datetime.now()
+            }
+
+            # Update stok buku
+            book = books_collection.find_one({'title': order_data['book_title']})
+            if book and book['stock'] >= order_data['quantity']:
+                books_collection.update_one(
+                    {'title': order_data['book_title']},
+                    {'$inc': {'stock': -order_data['quantity']}}
+                )
+                orders_collection.insert_one(order_data)
+                flash('Pesanan berhasil dikirim! Terima kasih telah berbelanja.', 'success')
+                return render_template('order_success.html')
+            else:
+                flash('Stok buku tidak mencukupi untuk jumlah yang diminta.', 'error')
+                return redirect(url_for('order', book_title=order_data['book_title']))
+        except Exception as e:
+            flash('Terjadi kesalahan saat memproses pesanan. Silakan coba lagi.', 'error')
+            print(f"Error submitting order: {e}")
+            return redirect(url_for('index'))
     else:
-        return "Stok tidak mencukupi!", 400
+        # If form validation fails, redirect back with errors
+        book = books_collection.find_one({'title': form.book_title.data})
+        return render_template('order.html', book=book, form=form)
 
 @app.route('/admin')
 @login_required
@@ -165,8 +182,8 @@ def admin():
         sales_result = list(orders_collection.aggregate(pipeline))
         total_sales = sales_result[0]['total_sales'] if sales_result else 0
 
-        # Get paginated data (limit to recent 50 for performance)
-        orders = list(orders_collection.find().sort('order_date', -1).limit(50))
+        # Get paginated data (limit to recent 1000 for performance)
+        orders = list(orders_collection.find().sort('_id', -1).limit(1000))
         books = list(books_collection.find().limit(100))
         users = list(users_collection.find().limit(100))
 
@@ -207,15 +224,21 @@ def add_book():
 @login_required
 def submit_book():
     if not current_user.is_admin:
-        return redirect(url_for('index'))
-    book_data = {
-        'title': request.form['title'],
-        'author': request.form['author'],
-        'price': int(request.form['price']),
-        'stock': int(request.form['stock'])
-    }
-    books_collection.insert_one(book_data)
-    return redirect(url_for('admin'))
+        abort(403)
+    try:
+        book_data = {
+            'title': request.form['title'],
+            'author': request.form['author'],
+            'price': int(request.form['price']),
+            'stock': int(request.form['stock'])
+        }
+        books_collection.insert_one(book_data)
+        flash('Buku berhasil ditambahkan!', 'success')
+        return redirect(url_for('admin'))
+    except Exception as e:
+        flash('Terjadi kesalahan saat menambah buku.', 'error')
+        print(f"Error adding book: {e}")
+        return redirect(url_for('admin'))
 
 @app.route('/delete_book/<book_id>')
 @login_required

@@ -193,10 +193,12 @@ body {
 /* Holographic Cards */
 .books-table-container,
 .orders-table-container,
-.form-container {
-    background: linear-gradient(135deg, 
-        rgba(21, 21, 46, 0.8) 0%, 
-        rgba(42, 21, 67, 0.6) 50%, 
+.form-container,
+.users-table-container,
+.sales-summary {
+    background: linear-gradient(135deg,
+        rgba(21, 21, 46, 0.8) 0%,
+        rgba(42, 21, 67, 0.6) 50%,
         rgba(21, 21, 46, 0.8) 100%);
     backdrop-filter: blur(15px);
     border: 1px solid rgba(0, 255, 240, 0.2);
@@ -205,7 +207,7 @@ body {
     margin-bottom: 30px;
     position: relative;
     overflow: hidden;
-    box-shadow: 
+    box-shadow:
         0 8px 32px rgba(0, 0, 0, 0.3),
         inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
@@ -236,7 +238,8 @@ body {
 
 /* Cyber Tables */
 .books-table,
-.orders-table {
+.orders-table,
+.users-table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 20px;
@@ -244,7 +247,8 @@ body {
 }
 
 .books-table th,
-.orders-table th {
+.orders-table th,
+.users-table th {
     background: linear-gradient(135deg, rgba(107, 33, 255, 0.3), rgba(0, 217, 255, 0.2));
     padding: 20px 15px;
     text-align: left;
@@ -258,7 +262,8 @@ body {
 }
 
 .books-table th::after,
-.orders-table th::after {
+.orders-table th::after,
+.users-table th::after {
     content: '';
     position: absolute;
     bottom: 0;
@@ -275,7 +280,8 @@ body {
 }
 
 .books-table td,
-.orders-table td {
+.orders-table td,
+.users-table td {
     padding: 18px 15px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     transition: all 0.3s ease;
@@ -283,10 +289,11 @@ body {
 }
 
 .books-table tr:hover,
-.orders-table tr:hover {
-    background: linear-gradient(90deg, 
-        rgba(0, 255, 240, 0.05) 0%, 
-        rgba(180, 0, 255, 0.05) 50%, 
+.orders-table tr:hover,
+.users-table tr:hover {
+    background: linear-gradient(90deg,
+        rgba(0, 255, 240, 0.05) 0%,
+        rgba(180, 0, 255, 0.05) 50%,
         rgba(0, 255, 240, 0.05) 100%);
     transform: translateX(5px);
 }

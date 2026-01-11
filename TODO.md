@@ -1,11 +1,12 @@
 # TODO: Comprehensive Website Improvements
 
 ## Phase 1: Security & Configuration (HIGH PRIORITY)
-- [ ] Move secrets to environment variables (.env file)
-- [ ] Add Flask-WTF for CSRF protection and form validation
-- [ ] Implement proper error handling with try-except blocks
-- [ ] Add custom error pages (404, 500)
-- [ ] Secure admin routes with proper authentication checks
+- [x] Move secrets to environment variables (.env file)
+- [x] Add Flask-WTF for CSRF protection and form validation
+- [x] Implement proper error handling with try-except blocks
+- [x] Add custom error pages (404, 500)
+- [x] Secure admin routes with proper authentication checks
+- [x] Fix order data not showing in admin panel (add username and user_id to orders)
 
 ## Phase 2: Database & Performance Optimization
 - [ ] Optimize total_sales calculation in admin panel

@@ -17,7 +17,6 @@
 
         <nav class="navbar">
             <a href="/" class="nav-link">Home</a>
-            <a href="/admin" class="nav-link">Admin Panel</a>
         </nav>
 
         <main class="main-content">
@@ -31,34 +30,47 @@
                 {% endwith %}
 
                 <form class="order-form" action="{{ url_for('submit_order') }}" method="POST">
-                    {{ csrf_token() }}
+                    {{ form.hidden_tag() }}
                     <div class="form-group">
-                        <label for="name">Nama Pemesan</label>
-                        <input type="text" id="name" name="name" required class="form-input" value="{{ current_user.username if current_user.is_authenticated else '' }}">
+                        {{ form.name.label }}
+                        {{ form.name(class="form-input") }}
+                        {% if form.name.errors %}
+                            <div class="error">{{ form.name.errors[0] }}</div>
+                        {% endif %}
                     </div>
 
                     <div class="form-group">
                         <label for="book_title">Judul Buku</label>
-                        <input type="text" id="book_title" name="book_title" value="{{ book.title }}" readonly class="form-input">
+                        <input type="text" id="book_title" value="{{ book.title }}" readonly class="form-input">
+                        {{ form.book_title }}
                     </div>
 
                     <div class="form-group">
-                        <label for="quantity">Jumlah Buku</label>
-                        <input type="number" id="quantity" name="quantity" min="1" max="{{ book.stock }}" required class="form-input">
+                        {{ form.quantity.label }}
+                        {{ form.quantity(class="form-input", min=1, max=book.stock) }}
                         <small>Stok tersedia: {{ book.stock }}</small>
+                        {% if form.quantity.errors %}
+                            <div class="error">{{ form.quantity.errors[0] }}</div>
+                        {% endif %}
                     </div>
 
                     <div class="form-group">
-                        <label for="address">Alamat Pengiriman</label>
-                        <textarea id="address" name="address" required class="form-input"></textarea>
+                        {{ form.address.label }}
+                        {{ form.address(class="form-input") }}
+                        {% if form.address.errors %}
+                            <div class="error">{{ form.address.errors[0] }}</div>
+                        {% endif %}
                     </div>
 
                     <div class="form-group">
-                        <label for="phone">Nomor Telepon</label>
-                        <input type="tel" id="phone" name="phone" required class="form-input">
+                        {{ form.phone.label }}
+                        {{ form.phone(class="form-input") }}
+                        {% if form.phone.errors %}
+                            <div class="error">{{ form.phone.errors[0] }}</div>
+                        {% endif %}
                     </div>
 
-                    <button type="submit" class="submit-btn">Kirim Pesanan</button>
+                    {{ form.submit(class="submit-btn") }}
                 </form>
             </div>
         </main>
